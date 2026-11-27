@@ -39,9 +39,14 @@ Arquivos locais `file://` podem ter regras de armazenamento diferentes entre nav
 
 ## Publicação na sua conta Cloudflare
 
-O projeto está preparado para publicação estática no Cloudflare Workers, com vínculo próprio ao GitHub. A conexão com a conta de destino ainda precisa ser concluída.
+O aplicativo está publicado na conta Cloudflare confirmada pelo proprietário, com código no seu próprio GitHub:
 
-- Destino proposto: repositório novo `Giuseppeghedin/atelie-beatriz` e Worker novo `atelie-beatriz`, na sua conta Cloudflare. Nenhum deles foi criado ainda.
+- Site: https://atelie-beatriz.gemba-lean.workers.dev/
+- Código: https://github.com/Giuseppeghedin/atelie-beatriz
+- Worker: `atelie-beatriz`. O subdomínio `gemba-lean.workers.dev` pertence à conta escolhida pelo proprietário, e não é o endereço `hanskinkelaar93.workers.dev` usado como referência.
+- O envio inicial foi feito pela ferramenta oficial Wrangler. A atualização automática por push ainda depende da conexão Git na seção Builds do painel Cloudflare.
+
+- Destinos: repositório `Giuseppeghedin/atelie-beatriz` e Worker `atelie-beatriz`, na sua conta Cloudflare.
 - Não reutilizar conta, domínio, Worker, banco ou credenciais do Gemba / Hans.
 - No Cloudflare Workers, conectar somente o repositório novo, usar branch `main`, comando de build `npm run build` e comando de deploy `npm run deploy`.
 - O próprio build confere sintaxe, referências e regras de cálculo antes de preparar a publicação. Não é necessário conceder permissão adicional de edição de GitHub Actions à ferramenta de publicação.
