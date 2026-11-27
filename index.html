@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e47">
+  <meta name="description" content="Ateliê de trabalho de Beatriz Espindola. Serviços, preços e agenda em um só lugar.">
+  <title>Ateliê · Beatriz Espindola</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <aside class="sidebar" aria-label="Menu principal">
+    <a class="brand" href="#inicio" aria-label="Ateliê, início"><span class="brand-mark">a<span>·</span></span><span>ateliê<small>seu espaço de trabalho</small></span></a>
+    <div class="workspace-label">MEU PLANEJAMENTO</div>
+    <nav id="navigation">
+      <a href="#inicio" data-page="inicio"><span data-icon="layout"></span>Visão geral</a>
+      <a href="#servicos" data-page="servicos"><span data-icon="layers"></span>Meus serviços</a>
+      <a href="#agenda" data-page="agenda"><span data-icon="calendar"></span>Agenda</a>
+      <a href="#precos" data-page="precos"><span data-icon="sliders"></span>Precificação</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-label"><span data-icon="hard-drive"></span><span>Seu espaço, neste navegador<small id="save-status">Salvamento automático</small></span></div>
+      <button class="sidebar-link" data-action="backup"><span data-icon="download"></span>Exportar backup</button>
+      <button class="sidebar-link" data-action="import"><span data-icon="upload"></span>Importar backup</button>
+      <div class="profile"><span class="avatar">BE</span><span>Beatriz Espindola<small>Psicologia organizacional</small></span></div>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar"><span id="breadcrumb">Meu planejamento <span>/</span> Visão geral</span><div class="topbar-right"><span class="local-pill"><span></span>Armazenamento local</span><button class="icon-button" data-action="help" aria-label="Sobre este aplicativo"><span data-icon="help-circle"></span></button></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="app-footer"><span>Ateliê · Espaço para fazer um bom trabalho.</span><span>Planejamento 2027 · Beatriz Espindola</span></footer>
+  </div>
+  <dialog id="editor" aria-labelledby="dialog-title"></dialog>
+  <input id="backup-file" type="file" accept="application/json,.json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

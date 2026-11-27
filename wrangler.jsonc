@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Conta confirmada no seu painel Cloudflare. Projeto independente do Gemba.
+  // Sem IDs, bancos, rotas ou domínios do Gemba.
+  "name": "atelie-beatriz",
+  "account_id": "8bfaff0261f945fa5e91dc4392060086",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist"
+  }
+}
