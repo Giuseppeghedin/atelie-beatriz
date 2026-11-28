@@ -73,7 +73,7 @@
     return events.filter(e=>e.id!==event.id&&e.date===event.date&&min(e.time)<min(event.time)+event.duration*60&&min(event.time)<min(e.time)+e.duration*60);
   }
   function validate(obj){
-    if(!obj||obj.version!==VERSION||!Array.isArray(obj.services)||!Array.isArray(obj.events)||!obj.settings)throw Error('Este arquivo não é um backup compatível do Ateliê.');
+    if(!obj||obj.version!==VERSION||!Array.isArray(obj.services)||!Array.isArray(obj.events)||!obj.settings)throw Error('Este arquivo não é um backup de planejamento compatível.');
     if(obj.services.length>1000||obj.events.length>10000)throw Error('O backup excede o limite de registros.');
     const str=(v,max=1000)=>typeof v==='string'&&v.length<=max;
     const numeric=v=>v===null||has(v);

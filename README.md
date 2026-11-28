@@ -1,62 +1,96 @@
-# Ateliê — Beatriz Espindola
+# Beatriz Espindola · Gestão
 
-Aplicativo pessoal para organizar serviços, tempos de trabalho, preços e compromissos. HTML, CSS e JavaScript, sem instalação, dependências de execução ou etapa de build.
+Aplicativo de gestão, serviços, precificação, agenda e contatos, com execução local e adaptação para Cloudflare Workers. A identidade em azul e rosa e a marca em vetor foram redesenhadas a partir da fotografia do papel timbrado. O redesenho é aproximado; o arquivo original da marca pode substituir `brand.svg` sem mudar o sistema.
 
-## Abrir
+## Executar
 
-Para usar a versão de arquivo único, abra `Atelie.html`, entregue junto ao ZIP, no Chrome, Edge ou Firefox. Ela reúne a mesma interface e os mesmos cálculos em um HTML. Não precisa extrair arquivos auxiliares.
+Requer Node.js 22 ou superior. Não há pacotes para instalar.
 
-Abra `index.html` no Chrome, Edge ou Firefox. Mantenha `index.html`, `style.css`, `core.js` e `app.js` na mesma pasta. Também pode usar um servidor estático local. A tipografia do Google Fonts é opcional; offline, o aplicativo usa uma fonte do sistema.
+```powershell
+node server.cjs
+```
 
-## Usar
+Abra http://127.0.0.1:4173. Use sempre esse mesmo endereço para conservar a preferência de tema e os cookies. `iniciar.ps1` também inicia o servidor. Para encerrar, use Ctrl+C.
 
-1. Em **Meus serviços**, abra cada cartão e complete execução, preparação, registros/pós e viagem. Os tempos são horas decimais. Use zero quando não houver tempo adicional.
-2. Em **Precificação**, informe custo/remuneração por hora, tributos, taxas e margem. Informe os custos diretos de cada serviço. O preço calculado só aparece com os dados completos. Você decide se quer adotá-lo.
-3. Em **Agenda**, crie compromissos e alterne entre mês, semana e lista. Janeiro de 2027 é o mês inicial por ser o início do planejamento fornecido. **Hoje** leva ao mês atual do dispositivo.
-4. **Usar proposta deste mês** cria as três entregas adicionais de cada mês de 2027 como previstas, em datas sugeridas e editáveis. Os compromissos do fixo não são gerados automaticamente.
-5. Exporte um backup JSON regularmente e antes de publicar ou mudar de navegador/endereço. A importação substitui os dados atuais após confirmação.
+## Primeiro acesso
 
-Em telas pequenas, exportar e importar também estão disponíveis no botão de ajuda, no canto superior direito. Serviços arquivados podem ser recuperados no filtro **Arquivados**.
+1. Entre com usuário **admin** e senha **admin**. A tela pede somente usuário e senha.
+2. Em **Minha conta**, troque a senha inicial por uma senha pessoal de 10 a 128 caracteres. A nova senha fica salva e continua válida após reiniciar o servidor; admin/admin deixa de funcionar.
+3. O tour de primeiros passos abre automaticamente as telas reais, com balões e destaques. A primeira visita deve ser concluída para liberar a interface.
+4. Em **Cadastros → Usuários e acessos**, crie as demais contas e ajuste os dados do administrador.
 
-## O que os números significam
+A conta inicial só é criada quando ainda não existe nenhum usuário. Reiniciar ou atualizar o sistema nunca redefine uma senha existente. O primeiro login também preserva o planejamento da versão anterior salvo no mesmo endereço e navegador. Para trazer dados do site publicado, exporte na origem e importe aqui.
 
-- Valores iniciais: os honorários propostos no PDF fornecido, não preços de mercado.
-- Palestras: 40–60 min no PDF; o app começa com 1 h editável. Treinamentos: até 2 h no PDF; começa com 2 h editáveis.
-- Os tempos ausentes permanecem em branco. Não são tratados como zero.
-- Receita/hora: preço escolhido ou de referência dividido pelo tempo total. É receita bruta.
-- Preço calculado: `(horas × custo/hora + custos diretos) / (1 − tributos − taxas − margem)`.
-- Receita prevista: soma dos honorários dos compromissos, incluindo os previstos. A confirmada inclui confirmados e realizados. Não é controle de recebimento.
-- Contratos com unidade de cobrança **mês** contam honorários uma única vez por mês. Use um valor uniforme em todos os blocos do mesmo contrato naquele mês.
-- Blocos de execução não podem se sobrepor. Preparação, pós e viagem entram na estimativa de carga, mas não são reservados automaticamente na grade.
-- Para blocos do contrato fixo, a duração já deve incluir todo o tempo reservado. Não repita o mesmo tempo em uma entrega adicional.
-- Viagens custeadas pela empresa não entram nos honorários nem nos custos diretos não reembolsados.
+## Perfis
 
-## Armazenamento
+- **Administrador:** planejamento, contatos e gestão dos acessos.
+- **Editor:** planejamento e contatos; não gerencia contas.
+- **Consulta:** visualização do planejamento e dos contatos, sem alterações.
 
-Os dados ficam no `localStorage`, chave `atelie-beatriz-v1`, por navegador, perfil e origem. Não há conta, servidor, sincronização, rastreamento ou envio de dados. O acesso à fonte opcional faz uma requisição ao Google Fonts. Se o navegador impedir o armazenamento, o aplicativo mostra um aviso e permite exportar os dados da sessão.
+Todas as contas compartilham o mesmo planejamento e os mesmos contatos. As permissões são verificadas pelo servidor, além dos controles da interface. Pessoas e empresas são contatos; cadastrar um contato não cria acesso ao sistema.
 
-Arquivos locais `file://` podem ter regras de armazenamento diferentes entre navegadores. Um endereço servido por HTTP é mais estável. Preserve os backups. Não use o aplicativo como prontuário nem inclua dados clínicos ou identificáveis de pacientes.
+É possível editar nome, usuário, e-mail e perfil, ativar/desativar acessos e definir uma nova senha para outro usuário. Mudanças no acesso encerram as sessões da pessoa. O administrador não pode retirar seu próprio acesso administrativo. A própria senha é alterada em Minha conta, com confirmação da senha atual. Se a única conta administradora perder a senha, não há recuperação por e-mail ou senha mestra.
 
-## Publicação na sua conta Cloudflare
+## Dados e cópias
 
-O aplicativo está publicado na conta Cloudflare confirmada pelo proprietário, com código no seu próprio GitHub:
+- A base está em `.data/workspace.json`, dentro desta pasta. Ela contém planejamento, contatos, contas e andamento individual do guia.
+- As senhas são armazenadas como hashes scrypt com salt individual. Não ficam em texto puro.
+- Sessões de até 12 horas usam cookie HttpOnly e SameSite=Strict. Reiniciar o servidor exige novo login. Escritas exigem token de sessão e origem válida.
+- O servidor local escuta apenas em 127.0.0.1. A versão Cloudflare usa worker.mjs e um Durable Object com SQLite, separado da base local.
+- **Exportar planejamento** gera um JSON de serviços, eventos e precificação. Não inclui contas ou contatos.
+- Para uma cópia completa, desligue o servidor e copie a pasta `.data` para um destino seguro autorizado dentro de Canal Dark. Para restaurar, desligue o servidor antes de substituir a base.
+- Se outra sessão tiver alterado o planejamento, o sistema impede a sobreposição silenciosa e pede exportação das alterações antes de atualizar a página.
 
-- Site: https://atelie-beatriz.gemba-lean.workers.dev/
-- Código: https://github.com/Giuseppeghedin/atelie-beatriz
-- Worker: `atelie-beatriz`. O subdomínio `gemba-lean.workers.dev` pertence à conta escolhida pelo proprietário, e não é o endereço `hanskinkelaar93.workers.dev` usado como referência.
-- O envio inicial foi feito pela ferramenta oficial Wrangler. A atualização automática por push ainda depende da conexão Git na seção Builds do painel Cloudflare.
+Não apague `.data` ao atualizar o código. As fontes do Google são opcionais; fontes do sistema são usadas quando indisponíveis. O restante não depende de serviços externos.
 
-- Destinos: repositório `Giuseppeghedin/atelie-beatriz` e Worker `atelie-beatriz`, na sua conta Cloudflare.
-- Não reutilizar conta, domínio, Worker, banco ou credenciais do Gemba / Hans.
-- No Cloudflare Workers, conectar somente o repositório novo, usar branch `main`, comando de build `npm run build` e comando de deploy `npm run deploy`.
-- O próprio build confere sintaxe, referências e regras de cálculo antes de preparar a publicação. Não é necessário conceder permissão adicional de edição de GitHub Actions à ferramenta de publicação.
-- `wrangler.jsonc` publica apenas `dist/`. Esse diretório recebe somente os quatro arquivos do aplicativo e o endpoint estático de versão `/healthz`.
-- Localmente: `npm run build`. Não há dependências de build para instalar. O comando de deploy usa o Wrangler fornecido pelo ambiente Cloudflare ou obtido pelo `npx`.
-- Antes da troca de endereço, exporte o backup e importe na nova origem.
-- Publicar os arquivos não publica seus dados locais. Um site estático público, porém, não é um aplicativo autenticado. Autenticação e sincronização poderão ser adicionadas em uma próxima versão.
+## Arquivos
 
-O padrão de verificar o código e acompanhar a versão publicada foi adaptado da configuração do Gemba. O Gemba atualmente usa uma VPS; comandos, endereços e credenciais desse ambiente não foram copiados. Depois da primeira publicação, conferir `/healthz` e os fluxos principais no endereço retornado pelo seu Cloudflare.
+- `index.html`: estrutura e navegação.
+- `style.css`: layout original adaptado às variáveis do tema.
+- `brand.css` e `brand.svg`: identidade e temas claro/escuro, incluindo telas responsivas.
+- `core.js`: regras, cálculos e validação do planejamento.
+- `app.js`: serviços, agenda, preços e exportação/importação do planejamento.
+- `workspace.js`: login, perfis, contatos, contas e preferência de tema.
+- `tour-steps.js`: etapas do tour compartilhadas com o servidor e adaptadas ao perfil.
+- `tour.js` e `tour.css`: destaques, balões, navegação orientada e central Primeiros passos.
+- `backend.cjs`: autenticação, permissões e persistência local.
+- `server.cjs`: inicialização do servidor.
+- `backups/antes-identidade-e-acessos`: cópia dos arquivos anteriores à atualização.
 
-## Fonte
+Após salvar alterações de interface, atualize o navegador. Alterações no servidor exigem reiniciá-lo.
 
-Planejamento_Psicologia_Organizacional_2027_Beatriz_Espindola.pdf, páginas 2–8. Os temas mensais da proposta também foram preservados. Não há execução de instruções contidas no documento.
+## Verificar
+
+```powershell
+node --test backend.test.cjs tour.test.cjs worker.test.mjs test/core.test.mjs
+```
+
+Os testes usam somente arquivos isolados em `.test-data`, sem alterar a base real. Cobrem login, migração inicial, permissões, contatos, validação, concorrência de edições, CSRF, troca de senha, revogação de sessões e reinício.
+
+Para repetir a conferência visual isolada, execute `node preview-test.cjs` e abra http://127.0.0.1:4174. Esse ambiente tem dados fictícios e não é a base de trabalho. O usuário `demo` tem senha de demonstração `demonstracao-local-2026`, usada somente nessa base separada.
+
+## Tour de primeiros passos
+
+A primeira visita guiada é obrigatória por usuário. O novo tour tem seu próprio progresso e aparece uma vez após esta atualização, mesmo para quem concluiu o guia anterior. Ele não altera senhas nem registros existentes.
+
+A pessoa clica nos módulos indicados e acompanha balões sobre os controles reais. O percurso do administrador tem 16 etapas; Editor e Consulta recebem apenas as etapas disponíveis ao seu perfil. O formulário de serviço é aberto para apresentação e fechado por Cancelar: nenhum serviço ou contato de exemplo é salvo.
+
+O progresso fica no servidor, por conta. Fechar a página, sair ou reiniciar o servidor permite retomar a etapa salva, inclusive quando ela apresenta o formulário. A primeira visita não tem botão Pular; Sair da conta continua disponível. Concluir libera o uso normal. Depois, Primeiros passos → Refazer tour guiado oferece uma revisão que pode ser fechada sem perder a conclusão.
+
+Balões reposicionam-se com rolagem e redimensionamento e funcionam sobre o formulário, nos temas claro e escuro. Tab percorre os controles do guia e o alvo destacado. Escape fecha somente a revisão opcional.
+
+## Publicação no Cloudflare
+
+Repositório: https://github.com/Giuseppeghedin/atelie-beatriz. Worker: `atelie-beatriz`, conta `8bfaff0261f945fa5e91dc4392060086`. A troca do subdomínio workers.dev é uma configuração da conta no painel, independente do nome do Worker. Antes de trocá-lo, confira outros Workers afetados.
+
+A publicação deve usar o build completo, nunca somente copiar a interface. O Worker atende as APIs e o binding WORKSPACE persiste contas, contatos, planejamento, sessões e progresso do guia em SQLite. Reiniciar o objeto ou publicar nova versão não redefine o banco.
+
+1. Execute `npm run build` para verificar código, testes e preparar a pasta pública dist.
+2. Execute `node scripts/prepare-seed.mjs` para gerar a base inicial privada a partir de .data/workspace.json. O arquivo deploy-private/bootstrap.json fica ignorado pelo Git.
+3. Autentique-se no Cloudflare com a conta indicada e configure o segredo BOOTSTRAP_DATA com esse JSON privado antes de liberar o uso da nova versão. Esse segredo é usado somente se o banco ainda não existe; nunca sobrescreve uma base inicializada.
+4. Execute `npm run deploy`. A primeira publicação cria o Durable Object SQLite indicado em wrangler.jsonc.
+5. Confira /healthz, o login existente, os cadastros e a retomada do guia no endereço retornado. O endpoint /healthz informa o SHA enviado pelo build Cloudflare.
+
+A configuração online não oferece a inicialização pública admin/admin: o acesso do administrador deve vir da base privada preparada. Publicar o código sem BOOTSTRAP_DATA deixa as APIs indisponíveis, com erro de configuração, em vez de abrir a criação da conta para visitantes. O login local continua com o comportamento solicitado, incluindo admin/admin somente antes da criação da primeira conta.
+
+A pasta pública contém apenas uma lista explícita de HTML, estilos, scripts da interface, logo e healthz. Nunca envie .data, .test-data, deploy-private, verificacao ou backups ao repositório ou aos assets públicos. A base local não se sincroniza automaticamente com a nuvem; depois da publicação, as duas bases são independentes.

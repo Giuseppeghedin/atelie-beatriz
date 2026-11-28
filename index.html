@@ -1,37 +1,47 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173e47">
-  <meta name="description" content="Ateliê de trabalho de Beatriz Espindola. Serviços, preços e agenda em um só lugar.">
-  <title>Ateliê · Beatriz Espindola</title>
+  <meta name="theme-color" content="#637ca5">
+  <meta name="description" content="Beatriz Espindola · Gestão. Pessoas, serviços e planejamento em um só lugar.">
+  <title>Beatriz Espindola · Gestão</title>
+  <link rel="icon" href="brand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="tour.css">
   <script defer src="core.js"></script>
+  <script defer src="tour-steps.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="tour.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body class="auth-pending">
+  <section id="auth-screen" class="auth-screen" aria-label="Acesso ao sistema"><p class="loading-message">Preparando seu espaço…</p></section>
   <a class="skip" href="#main">Pular para o conteúdo</a>
   <aside class="sidebar" aria-label="Menu principal">
-    <a class="brand" href="#inicio" aria-label="Ateliê, início"><span class="brand-mark">a<span>·</span></span><span>ateliê<small>seu espaço de trabalho</small></span></a>
-    <div class="workspace-label">MEU PLANEJAMENTO</div>
+    <a class="brand" href="#inicio" aria-label="Beatriz Espindola, início"><img src="brand.svg" alt="Marca: dois perfis humanos conectados"><span>Beatriz Espindola<small>PSICÓLOGA</small></span></a>
+    <div class="workspace-label">GESTÃO & PLANEJAMENTO</div>
     <nav id="navigation">
       <a href="#inicio" data-page="inicio"><span data-icon="layout"></span>Visão geral</a>
       <a href="#servicos" data-page="servicos"><span data-icon="layers"></span>Meus serviços</a>
       <a href="#agenda" data-page="agenda"><span data-icon="calendar"></span>Agenda</a>
       <a href="#precos" data-page="precos"><span data-icon="sliders"></span>Precificação</a>
+      <span class="nav-divider"></span>
+      <a href="#cadastros" data-page="cadastros"><span data-icon="users"></span>Cadastros</a>
+      <a href="#primeiros-passos" data-page="primeiros-passos"><span data-icon="compass"></span>Primeiros passos<span class="nav-dot" id="guide-dot"></span></a>
     </nav>
     <div class="sidebar-bottom">
-      <div class="local-label"><span data-icon="hard-drive"></span><span>Seu espaço, neste navegador<small id="save-status">Salvamento automático</small></span></div>
-      <button class="sidebar-link" data-action="backup"><span data-icon="download"></span>Exportar backup</button>
-      <button class="sidebar-link" data-action="import"><span data-icon="upload"></span>Importar backup</button>
-      <div class="profile"><span class="avatar">BE</span><span>Beatriz Espindola<small>Psicologia organizacional</small></span></div>
+      <div class="local-label"><span data-icon="hard-drive"></span><span>Seu espaço de gestão<small id="save-status">Salvamento no computador</small></span></div>
+      <button class="sidebar-link" data-action="backup"><span data-icon="download"></span>Exportar planejamento</button>
+      <button class="sidebar-link" data-action="import"><span data-icon="upload"></span>Importar planejamento</button>
+      <button class="profile" data-work="account" aria-label="Minha conta"><span class="avatar" id="profile-initials">BE</span><span id="profile-name">Minha conta<small>Meu perfil</small></span><span data-icon="chevron-right"></span></button>
     </div>
   </aside>
   <div class="app-shell">
-    <header class="topbar"><span id="breadcrumb">Meu planejamento <span>/</span> Visão geral</span><div class="topbar-right"><span class="local-pill"><span></span>Armazenamento local</span><button class="icon-button" data-action="help" aria-label="Sobre este aplicativo"><span data-icon="help-circle"></span></button></div></header>
+    <header class="topbar"><span id="breadcrumb">Meu espaço <span>/</span> Visão geral</span><div class="topbar-right"><span class="local-pill"><span></span>Ambiente local</span><button class="icon-button theme-toggle" data-work="theme" aria-label="Ativar tema escuro" title="Alternar tema"><span data-icon="moon"></span></button><button class="icon-button" data-action="help" aria-label="Ajuda"><span data-icon="help-circle"></span></button><button class="icon-button mobile-account" data-work="account" aria-label="Minha conta e backups"><span data-icon="users"></span></button><button class="icon-button" data-work="logout" aria-label="Sair da conta" title="Sair da conta"><span data-icon="log-out"></span></button></div></header>
     <main id="main" tabindex="-1"></main>
-    <footer class="app-footer"><span>Ateliê · Espaço para fazer um bom trabalho.</span><span>Planejamento 2027 · Beatriz Espindola</span></footer>
+    <footer class="app-footer"><span>Beatriz Espindola · Gestão com propósito.</span><span>Pessoas, tempo e possibilidades.</span></footer>
   </div>
   <dialog id="editor" aria-labelledby="dialog-title"></dialog>
   <input id="backup-file" type="file" accept="application/json,.json" hidden>

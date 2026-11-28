@@ -52,3 +52,4 @@ test('Backups validam referências, datas e identificadores duplicados', () => {
   assert.throws(() => C.validate({ ...state, events: [{ ...state.events[0], serviceId: 'ausente' }] }));
   assert.throws(() => C.validate({ ...state, services: [state.services[0], state.services[0]] }));
 });
+

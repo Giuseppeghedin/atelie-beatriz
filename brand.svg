@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 214" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Beatriz Espindola — símbolo</title>
+  <desc id="desc">Dois perfis humanos conectados por um fio: pensamentos emaranhados à esquerda e um novelo organizado à direita.</desc>
+  <style>
+    @media (max-width: 140px) {
+      .profiles { stroke-width: 3.2; }
+      .tangle, .connecting-thread, .yarn, .yarn-edge { stroke-width: 2.5; }
+    }
+  </style>
+  <defs>
+    <clipPath id="yarn-boundary"><circle cx="244" cy="80" r="40"/></clipPath>
+    <clipPath id="yarn-upper-wrap">
+      <path d="M190 20 H300 V94 H282 C261 115 219 106 204 80 H190 Z"/>
+    </clipPath>
+  </defs>
+  <g stroke="#b87591" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Smooth, separate silhouettes with open necks. -->
+    <g class="profiles" stroke-width="2.4">
+      <path d="M40 199 C43 181 44 168 39 152 C34 137 24 119 23 96 C21 52 48 17 87 15 C126 12 155 37 159 72 C160 81 158 89 161 95 L173 115 Q176 120 171 122 L160 126 L159 142 Q159 152 148 153 L133 151 Q122 149 120 161 L118 199"/>
+      <path transform="translate(154 0)" d="M40 199 C43 181 44 168 39 152 C34 137 24 119 23 96 C21 52 48 17 87 15 C126 12 155 37 159 72 C160 81 158 89 161 95 L173 115 Q176 120 171 122 L160 126 L159 142 Q159 152 148 153 L133 151 Q122 149 120 161 L118 199"/>
+    </g>
+    <!-- One continuous, irregular thread rather than a flower-shaped brain. -->
+    <path class="tangle" stroke-width="1.9" d="M130 95
+      C147 78 126 54 111 67 C96 80 111 108 125 96
+      C140 83 125 38 108 41 C88 44 105 77 119 65
+      C132 53 111 27 94 38 C77 50 98 75 108 59
+      C117 43 91 26 77 41 C63 56 90 76 98 61
+      C108 42 72 32 61 49 C50 66 80 83 88 65
+      C96 47 62 42 51 60 C40 79 67 95 80 79
+      C92 64 69 49 54 62 C37 76 56 103 73 91
+      C92 77 67 64 54 80 C40 96 66 115 79 101
+      C94 83 61 86 61 106 C61 125 91 121 94 104
+      C97 84 71 92 77 112 C83 132 111 116 105 99
+      C98 80 83 103 98 117 C114 133 135 108 121 96
+      C105 82 100 110 117 115 C136 121 145 96 129 87
+      C111 77 117 103 133 101 C151 99 145 75 129 76
+      C112 77 126 95 137 85 C149 72 128 54 115 77
+      C102 100 81 89 89 74 C98 58 122 85 106 94
+      C88 105 69 76 86 65 C103 54 117 82 100 86
+      C80 90 68 54 84 50 C102 45 102 76 86 82
+      C64 90 57 62 72 58 C93 52 91 98 77 104
+      C61 112 50 95 58 90 C73 80 105 120 117 106
+      C131 89 101 61 90 71 C73 87 109 103 115 88
+      C124 65 100 54 100 70 C102 85 127 75 130 95"/>
+    <!-- The same thread leaves the tangle and becomes an orderly skein. -->
+    <path class="connecting-thread" stroke-width="2" d="M130 95 C134 111 139 123 151 126 C172 132 189 110 207 97"/>
+    <!-- Separate winding bands follow a round ball; no intersecting wire grid. -->
+    <g clip-path="url(#yarn-boundary)">
+    <g class="yarn" stroke-width="1.8" clip-path="url(#yarn-upper-wrap)">
+      <path d="M224 45 C207 64 211 89 233 104"/>
+      <path d="M231 41 C214 62 219 92 241 109"/>
+      <path d="M239 40 C222 62 227 94 249 112"/>
+      <path d="M247 40 C230 63 235 94 257 112"/>
+      <path d="M255 42 C239 65 243 94 265 110"/>
+      <path d="M263 46 C248 68 252 92 273 105"/>
+      <path d="M271 52 C258 72 261 90 281 99"/>
+    </g>
+    <g class="yarn" stroke-width="1.8">
+      <path d="M204 80 C219 106 261 115 282 94"/>
+      <path d="M205 89 C222 113 258 121 278 103"/>
+      <path d="M209 99 C226 120 254 125 272 111"/>
+      <path d="M216 109 C229 122 249 126 263 116"/>
+    </g>
+    </g>
+    <circle class="yarn-edge" stroke-width="2" cx="244" cy="80" r="40"/>
+  </g>
+</svg>

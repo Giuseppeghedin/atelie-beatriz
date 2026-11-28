@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import '../core.js';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const source=path.join(root,'.data','workspace.json');
+const database=JSON.parse(await fs.readFile(source,'utf8'));
+globalThis.AtelieCore.validate(database.state);
+if(!database.users.some(u=>u.active&&u.role==='admin'))throw Error('Crie primeiro a conta administradora local.');
+const payload=JSON.stringify(database);
+if(Buffer.byteLength(payload)>5*1024)throw Error('A base inicial excede o limite do segredo Cloudflare. É necessária migração autenticada em partes.');
+const out=path.join(root,'deploy-private');await fs.mkdir(out,{recursive:true});
+await fs.writeFile(path.join(out,'bootstrap.json'),payload,{mode:0o600});
+await fs.writeFile(path.join(out,'manifest.json'),JSON.stringify({bytes:Buffer.byteLength(payload),sha256:createHash('sha256').update(payload).digest('hex')},null,2));
+console.log('Configuração privada preparada em deploy-private/bootstrap.json; não adicionar ao Git.');
