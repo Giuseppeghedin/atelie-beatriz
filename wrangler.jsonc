@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "atelie-beatriz",
+  "name": "gestao",
   "account_id": "8bfaff0261f945fa5e91dc4392060086",
   "main": "worker.mjs",
   "compatibility_date": "2026-11-27",

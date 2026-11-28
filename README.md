@@ -81,7 +81,7 @@ Balões reposicionam-se com rolagem e redimensionamento e funcionam sobre o form
 
 ## Publicação no Cloudflare
 
-Repositório: https://github.com/Giuseppeghedin/atelie-beatriz. Worker: `atelie-beatriz`, conta `8bfaff0261f945fa5e91dc4392060086`. A troca do subdomínio workers.dev é uma configuração da conta no painel, independente do nome do Worker. Antes de trocá-lo, confira outros Workers afetados.
+Repositório: https://github.com/Giuseppeghedin/atelie-beatriz. Worker: `gestao`, conta `8bfaff0261f945fa5e91dc4392060086`. Endereço de produção: https://gestao.ateliegestao.workers.dev/. O Worker foi renomeado preservando sua identidade e o armazenamento SQLite existente.
 
 A publicação deve usar o build completo, nunca somente copiar a interface. O Worker atende as APIs e o binding WORKSPACE persiste contas, contatos, planejamento, sessões e progresso do guia em SQLite. Reiniciar o objeto ou publicar nova versão não redefine o banco.
 
@@ -103,4 +103,4 @@ O GitHub Actions precisa do segredo CLOUDFLARE_API_TOKEN, autorizado para editar
 
 A primeira publicação precisa de BOOTSTRAP_DATA já configurado no Cloudflare, ou de uma base online inicializada. O workflow não transfere a base local nem cria uma conta pública padrão. Quando a configuração falta, a execução para antes do deploy.
 
-A publicação mantém o subdomínio atual da conta. A troca de nome foi adiada pelo proprietário e será tratada separadamente.
+A publicação usa o Worker `gestao` e mantém o subdomínio `ateliegestao` da conta. O repositório continua com o nome `atelie-beatriz`.
