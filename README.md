@@ -94,3 +94,13 @@ A publicação deve usar o build completo, nunca somente copiar a interface. O W
 A configuração online não oferece a inicialização pública admin/admin: o acesso do administrador deve vir da base privada preparada. Publicar o código sem BOOTSTRAP_DATA deixa as APIs indisponíveis, com erro de configuração, em vez de abrir a criação da conta para visitantes. O login local continua com o comportamento solicitado, incluindo admin/admin somente antes da criação da primeira conta.
 
 A pasta pública contém apenas uma lista explícita de HTML, estilos, scripts da interface, logo e healthz. Nunca envie .data, .test-data, deploy-private, verificacao ou backups ao repositório ou aos assets públicos. A base local não se sincroniza automaticamente com a nuvem; depois da publicação, as duas bases são independentes.
+
+## Commit e deploy automáticos
+
+Cada push na branch main executa .github/workflows/cloudflare.yml: validação, testes, build, conferência do armazenamento privado, deploy e verificação do SHA publicado em /healthz. Há execução manual pela aba Actions. Apenas uma publicação roda por vez.
+
+O GitHub Actions precisa do segredo CLOUDFLARE_API_TOKEN, autorizado para editar Workers na conta indicada em wrangler.jsonc. O token nunca deve ser adicionado ao código. A conexão do Codex com o GitHub não fornece automaticamente essa credencial Cloudflare.
+
+A primeira publicação precisa de BOOTSTRAP_DATA já configurado no Cloudflare, ou de uma base online inicializada. O workflow não transfere a base local nem cria uma conta pública padrão. Quando a configuração falta, a execução para antes do deploy.
+
+Depois de verificar o deploy, o workflow troca o subdomínio da conta de gemba-lean para beatriz-espindola somente se não houver outros Workers afetados. Se houver, a publicação fica concluída, mas a troca é interrompida para uma decisão explícita do proprietário.
