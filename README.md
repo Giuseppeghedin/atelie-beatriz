@@ -103,4 +103,4 @@ O GitHub Actions precisa do segredo CLOUDFLARE_API_TOKEN, autorizado para editar
 
 A primeira publicação precisa de BOOTSTRAP_DATA já configurado no Cloudflare, ou de uma base online inicializada. O workflow não transfere a base local nem cria uma conta pública padrão. Quando a configuração falta, a execução para antes do deploy.
 
-Depois de verificar o deploy, o workflow troca o subdomínio da conta de gemba-lean para beatriz-espindola somente se não houver outros Workers afetados. Se houver, a publicação fica concluída, mas a troca é interrompida para uma decisão explícita do proprietário.
+A publicação mantém o subdomínio atual da conta. A troca de nome foi adiada pelo proprietário e será tratada separadamente.

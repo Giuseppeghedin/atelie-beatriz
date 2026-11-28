@@ -64,7 +64,7 @@ jobs:
           WRANGLER_SEND_METRICS: 'false'
         run: npm run deploy
 
-      - name: Verificar a versão e ajustar o subdomínio
+      - name: Verificar a versão publicada
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
@@ -91,11 +91,5 @@ jobs:
             throw Error('A versão e o armazenamento privado não ficaram disponíveis no endereço publicado.');
           }
           let {subdomain}=await api('workers/subdomain');await verify(subdomain);
-          if(/gemba|lean/i.test(subdomain)){
-            const workers=await api('workers/scripts');
-            if(workers.some(w=>w.id!=='atelie-beatriz'))throw Error('Deploy concluído; trocar o subdomínio afetaria outros Workers e precisa de autorização específica.');
-            subdomain=(await api('workers/subdomain','PUT',{subdomain:'beatriz-espindola'})).subdomain;
-            await verify(subdomain);
-          }
           console.log('Publicação verificada: '+origin(subdomain));
           NODE
